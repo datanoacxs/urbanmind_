@@ -1,20 +1,66 @@
+import { motion } from "framer-motion";
 export default function Collections() {
-  return (
-    <section className="collections-page">
+return (
+<motion.section
+  initial={{ opacity: 0 }}
+  animate={{ opacity: 1 }}
+  exit={{ opacity: 0 }}
+  transition={{
+    duration: 0.5
+  }}
+    className="collections-page">
 
-      <div className="collections-hero">
-        <span>NEW SEASON</span>
+     <motion.div
+  className="collections-hero"
+  initial={{ opacity: 0, y: 60 }}
+  animate={{ opacity: 1, y: 0 }}
+  transition={{
+    duration: 0.8,
+    ease: "easeOut"
+  }}
+>
+  <motion.span
+    initial={{ opacity: 0, scale: 0.8 }}
+    animate={{ opacity: 1, scale: 1 }}
+    transition={{
+      delay: 0.2,
+      duration: 0.5
+    }}
+  >
+    NEW SEASON
+  </motion.span>
 
-        <h1>
-          Curated
-          <br />
-          Collections
-        </h1>
+  <motion.h1
+    initial={{ opacity: 0, y: 30 }}
+    animate={{
+      opacity: 1,
+      y: [0, -5, 0]
+    }}
+    transition={{
+      opacity: { duration: 0.8 },
+      y: {
+        duration: 4,
+        repeat: Infinity,
+        ease: "easeInOut"
+      }
+    }}
+  >
+    Curated
+    <br />
+    Collections
+  </motion.h1>
 
-        <p>
-          Explore premium styles crafted for modern lifestyles.
-        </p>
-      </div>
+  <motion.p
+    initial={{ opacity: 0, y: 20 }}
+    animate={{ opacity: 1, y: 0 }}
+    transition={{
+      delay: 0.6,
+      duration: 0.8
+    }}
+  >
+    Explore premium styles crafted for modern lifestyles.
+  </motion.p>
+</motion.div>
 
       <div className="featured-banner">
         <img src="/collection.jpg" alt="Featured Collection" />
@@ -69,6 +115,6 @@ export default function Collections() {
 
       </div>
 
-    </section>
+    </motion.section>
   );
 }

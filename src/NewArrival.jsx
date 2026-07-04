@@ -1,21 +1,87 @@
+import { motion } from "framer-motion";
+
 export default function NewArrival() {
   return (
-    <section className="new-arrivals-page">
+<motion.section
+  initial={{ opacity: 0 }}
+  animate={{ opacity: 1 }}
+  exit={{ opacity: 0 }}
+  transition={{
+    duration: 0.5,
+      ease: "easeInOut"
+    }} className="new-arrivals-page">
 
-      <div className="new-arrivals-hero">
-        <span>JUST DROPPED</span>
+     <motion.div
+  className="new-arrivals-hero"
+  initial="hidden"
+  animate="show"
+  variants={{
+    hidden: {},
+    show: {
+      transition: {
+        staggerChildren: 0.2
+      }
+    }
+  }}
+>
 
-        <h1>
-          New
-          <br />
-          Arrivals
-        </h1>
+  <motion.span
+    variants={{
+      hidden: {
+        opacity: 0,
+        y: 20
+      },
+      show: {
+        opacity: 1,
+        y: 0
+      }
+    }}
+    transition={{ duration: 0.6 }}
+  >
+    JUST DROPPED
+  </motion.span>
 
-        <p>
-          Discover the latest styles crafted for comfort,
-          performance, and everyday confidence.
-        </p>
-      </div>
+  <motion.h1
+    variants={{
+      hidden: {
+        opacity: 0,
+        y: 60
+      },
+      show: {
+        opacity: 1,
+        y: 0
+      }
+    }}
+    transition={{
+      duration: 0.8,
+      ease: "easeOut"
+    }}
+  >
+    New
+    <br />
+    Arrivals
+  </motion.h1>
+
+  <motion.p
+    variants={{
+      hidden: {
+        opacity: 0,
+        y: 30
+      },
+      show: {
+        opacity: 1,
+        y: 0
+      }
+    }}
+    transition={{
+      duration: 0.7
+    }}
+  >
+    Discover the latest styles crafted for comfort,
+    performance, and everyday confidence.
+  </motion.p>
+
+</motion.div>
 
       <div className="arrival-banner">
         <img src="/collection.jpg" alt="New Arrival Banner" />
@@ -79,6 +145,6 @@ export default function NewArrival() {
 
       </div>
 
-    </section>
+     </motion.section>
   );
 }

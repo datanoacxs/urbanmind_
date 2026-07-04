@@ -1,6 +1,15 @@
+import { motion } from "framer-motion";
+
 export default function Contact() {
   return (
-    <section className="contact-page">
+<motion.section
+  initial={{ opacity: 0 }}
+  animate={{ opacity: 1 }}
+  exit={{ opacity: 0 }}
+    transition={{
+      duration: 0.5,
+      ease: "easeInOut"
+    }}className="contact-page">
 
       <div className="contact-hero">
         <span>GET IN TOUCH</span>
@@ -21,20 +30,7 @@ export default function Contact() {
 
         <div className="contact-info">
 
-          <div className="info-card">
-            <h3>Email</h3>
-            <p>hello@urbanmind.com</p>
-          </div>
-
-          <div className="info-card">
-            <h3>Phone</h3>
-            <p>+63 912 345 6789</p>
-          </div>
-
-          <div className="info-card">
-            <h3>Location</h3>
-            <p>Legazpi City, Philippines</p>
-          </div>
+        
 
         </div>
 
@@ -68,6 +64,6 @@ export default function Contact() {
 
       </div>
 
-    </section>
+    </motion.section>
   );
 }

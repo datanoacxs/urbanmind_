@@ -1,16 +1,22 @@
 import "./App.css";
 import { motion } from "framer-motion";
-import { Routes, Route, Link } from "react-router-dom";
+import { useState, useEffect } from "react";
+import {
+  Routes,
+  Route,
+  NavLink,
+  useLocation
+} from "react-router-dom";
+
 import Shop from "./Shop";
 import Collections from "./Collections";
 import Contact from "./Contact";
 import NewArrival from "./NewArrival";
-import { useEffect } from "react";
-import { useLocation } from "react-router-dom";
+import { AnimatePresence } from "framer-motion";
+
 
 function ScrollToTop() {
   const { pathname } = useLocation();
-
   useEffect(() => {
     window.scrollTo(0, 0);
   }, [pathname]);
@@ -22,33 +28,103 @@ function ScrollToTop() {
 
 
 function App() {
+
+ const location = useLocation();
+
+ const [scrolled, setScrolled] = useState(false);
+
+useEffect(() => {
+  const handleScroll = () => {
+    setScrolled(window.scrollY > 50);
+  };
+
+  window.addEventListener("scroll", handleScroll);
+
+  return () => {
+    window.removeEventListener("scroll", handleScroll);
+  };
+}, []);
+ 
   return (
-  <>
+ 
+ <>
     <motion.nav
-      className="navbar"
-      initial={{ y: -50, opacity: 0 }}
-      animate={{ y: 0, opacity: 1 }}
-      transition={{ duration: 0.8 }}
-    >
+  className={`navbar ${scrolled ? "navbar-scrolled" : ""}`}
+  initial={{ y: -50, opacity: 0 }}
+  animate={{ y: 0, opacity: 1 }}
+  transition={{ duration: 0.8 }}
+>
+    
       <div className="logo">UrbanMind</div>
 
-      <ul className="nav-links">
-        <li><Link to="/">Home</Link></li>
-        <li><Link to="/shop">Shop</Link></li>
-        <li><Link to="/collections">Collections</Link></li>
-        <li><Link to="/new-arrivals">New Arrivals</Link></li>
-        <li><Link to="/contact">Contact</Link></li>
-      </ul>
+<ul className="nav-links">
+  <li>
+    <NavLink
+      to="/"
+      className={({ isActive }) =>
+        isActive ? "nav-active" : ""
+      }
+    >
+      Home
+    </NavLink>
+  </li>
+
+  <li>
+    <NavLink
+      to="/shop"
+      className={({ isActive }) =>
+        isActive ? "nav-active" : ""
+      }
+    >
+      Shop
+    </NavLink>
+  </li>
+
+  <li>
+    <NavLink
+      to="/collections"
+      className={({ isActive }) =>
+        isActive ? "nav-active" : ""
+      }
+    >
+      Collections
+    </NavLink>
+  </li>
+
+  <li>
+    <NavLink
+      to="/new-arrivals"
+      className={({ isActive }) =>
+        isActive ? "nav-active" : ""
+      }
+    >
+      New Arrivals
+    </NavLink>
+  </li>
+
+  <li>
+    <NavLink
+      to="/contact"
+      className={({ isActive }) =>
+        isActive ? "nav-active" : ""
+      }
+    >
+      Contact
+    </NavLink>
+  </li>
+</ul>
 
       <button className="btn">Get Started</button>
     </motion.nav>
 
-    <Routes>
-      {/* HOME PAGE (your existing hero — NO CHANGE) */}
-      <Route
-        path="/"
-        element={
-          <section className="hero">
+  <AnimatePresence mode="wait">
+
+  <Routes location={location} key={location.pathname}>
+
+    <Route
+      path="/"
+      element={
+        <section className="hero">
 
             <motion.div
               className="hero-left"
@@ -107,15 +183,17 @@ function App() {
             </div>
 
           </section>
-        }
-      />
+      }
+    />
 
-      {/* OTHER PAGES */}
-      <Route path="/shop" element={<Shop />} />
-      <Route path="/collections" element={<Collections />} />
-      <Route path="/new-arrivals" element={<NewArrival />} />
-      < Route path="/contact" element={<Contact />}/>
-    </Routes>
+    <Route path="/shop" element={<Shop />} />
+    <Route path="/collections" element={<Collections />} />
+    <Route path="/new-arrivals" element={<NewArrival />} />
+    <Route path="/contact" element={<Contact />} />
+
+  </Routes>
+
+</AnimatePresence>
 
 <footer className="footer">
 
@@ -166,26 +244,58 @@ function App() {
 
   </div>
 
+{location.pathname === "/" && (
+
 <section className="featured-section">
 
-  <div className="featured-header">
-    <span>FEATURED COLLECTION</span>
 
-    <h2>
-      Designed For
-      <br />
-      Modern Movement.
-    </h2>
+<motion.div
+  className="featured-header"
+  initial={{ opacity: 0, y: 80 }}
+  whileInView={{ opacity: 1, y: 0 }}
+  viewport={{ once: false, amount: 0.3 }}
+  transition={{ duration: 0.8 }}
+>
 
-    <p>
-      Discover elevated essentials crafted for performance,
-      comfort, and timeless style.
-    </p>
-  </div>
+  <motion.span
+    initial={{ opacity: 0, letterSpacing: "20px" }}
+    whileInView={{ opacity: 1, letterSpacing: "3px" }}
+    transition={{ duration: 1 }}
+  >
+    FEATURED COLLECTION
+  </motion.span>
+
+  <motion.h2
+    initial={{ opacity: 0, y: 60 }}
+    whileInView={{ opacity: 1, y: 0 }}
+    transition={{ duration: 1, delay: 0.2 }}
+  >
+    Designed For
+    <br />
+    Modern Movement.
+  </motion.h2>
+
+  <motion.p
+    initial={{ opacity: 0, y: 40 }}
+    whileInView={{ opacity: 1, y: 0 }}
+    transition={{ duration: 1, delay: 0.4 }}
+  >
+    Discover elevated essentials crafted for performance,
+    comfort, and timeless style.
+  </motion.p>
+
+</motion.div>
+
 
   <div className="featured-grid">
 
-    <div className="featured-card featured-large">
+    <motion.div
+  className="featured-card featured-large"
+  initial={{ opacity: 0, scale: 0.9 }}
+  whileInView={{ opacity: 1, scale: 1 }}
+  viewport={{ once: false }}
+  transition={{ duration: 0.8 }}
+>
       <img src="/collection.jpg" alt="Summer Essentials" />
 
       <div className="featured-overlay">
@@ -193,7 +303,7 @@ function App() {
         <h3>Summer Essentials</h3>
         <button>Explore Now</button>
       </div>
-    </div>
+  </motion.div>
 
     <div className="featured-card">
       <img src="/hoodie.jpg" alt="Urban Wear" />
@@ -217,7 +327,9 @@ function App() {
 
   </div>
 
+
 </section>
+)}
 
   <div className="footer-bottom">
 
@@ -233,20 +345,6 @@ function App() {
 
 </footer>
 
-<>
-  <ScrollToTop />
-
-  <motion.nav>
-    ...
-  </motion.nav>
-
-  <Routes>
-    ...
-  </Routes>
-
-  
-  
-</>
 
   </>
 );
